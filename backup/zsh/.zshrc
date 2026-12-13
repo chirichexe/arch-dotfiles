@@ -1,3 +1,9 @@
+# Use the portable Distrobox-specific setup before host-only plugins and tools.
+if [[ -n ${CONTAINER_ID:-} ]]; then
+  [[ -r "$HOME/.zshrc.distrobox" ]] && source "$HOME/.zshrc.distrobox"
+  return
+fi
+
 # Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
 # Initialization code that may require console input (password prompts, [y/n]
 # confirmations, etc.) must go above this block; everything else may go below.
