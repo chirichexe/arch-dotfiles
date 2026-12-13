@@ -41,20 +41,17 @@
 	"custom/separator#dot-line",
 	"group/niri_workspaces",
 	"clock",
-	"custom/separator#dot-line",
-	"idle_inhibitor",
 	],
 
 "modules-right": [
 	"tray",
 	"group/network#niri",
 	"custom/separator#dot-line",
-	"group/laptop#niri",
+	"group/system#niri",
 	"custom/separator#dot-line",
-	"group/mobo#niri",
-	"custom/separator#line",
-	"group/audio#niri",
+	"group/controls#niri",
 	"custom/separator#dot-line",
+	"group/power#niri",
 	"custom/power#niri",
 	],
 
@@ -75,34 +72,37 @@
 	"orientation": "inherit",
 	"modules": [
 		"custom/swaync#niri",
-		"custom/dot_update",
 	]
 },
 
-"group/laptop#niri": {
+// system monitoring
+"group/system#niri": {
 	"orientation": "inherit",
 	"modules": [
-		"backlight",
-		"battery#niri",
-	]
-},
-
-"group/mobo#niri": {
-	"orientation": "inherit",
-	"modules": [
-		"memory",
 		"cpu",
-		"power-profiles-daemon",
+		"memory",
 		"temperature",
 		"disk",
 	]
 },
 
-"group/audio#niri": {
+// things you adjust: volume, microphone, screen brightness
+"group/controls#niri": {
 	"orientation": "inherit",
 	"modules": [
 		"pulseaudio",
 		"pulseaudio#microphone",
+		"backlight",
+	]
+},
+
+// energy: battery, power profile, keep-awake
+"group/power#niri": {
+	"orientation": "inherit",
+	"modules": [
+		"battery#niri",
+		"power-profiles-daemon",
+		"idle_inhibitor",
 	]
 },
 
@@ -121,14 +121,32 @@
 
 // ---- Overrides ---- //
 
+// same as the shared "network" module, but without the Wi-Fi name in the tooltip
+"network": {
+	"format": "{ifname}",
+	"format-wifi": "{icon}",
+	"format-ethernet": "󰌘",
+	"format-disconnected": "󰌙",
+	"tooltip-format": "{ipaddr}  {bandwidthUpBits}  {bandwidthDownBits}",
+	"format-linked": "󰈁 {ifname} (No IP)",
+	"tooltip-format-wifi": "{icon} {signalStrength}%",
+	"tooltip-format-ethernet": "{ifname} 󰌘",
+	"tooltip-format-disconnected": "󰌙 Disconnected",
+	"max-length": 30,
+	"format-icons": [
+		"󰤯", "󰤟", "󰤢", "󰤥", "󰤨"
+	],
+	"on-click-right": "$HOME/.config/hypr/scripts/WaybarScripts.sh --nmtui"
+},
+
 // Wi-Fi stats, only shown while hovering the network icon (group/network#niri)
 "network#stats": {
 	"interval": 1,
 	"format": "",
-	"format-wifi": "{essid}  󰕒 {bandwidthUpBytes}  󰇚 {bandwidthDownBytes}",
+	"format-wifi": "󰕒 {bandwidthUpBytes}  󰇚 {bandwidthDownBytes}",
 	"format-ethernet": "{ifname}  󰕒 {bandwidthUpBytes}  󰇚 {bandwidthDownBytes}",
 	"format-disconnected": "",
-	"tooltip-format-wifi": "{essid} {signalStrength}%\n{ipaddr}",
+	"tooltip-format-wifi": "{signalStrength}%\n{ipaddr}",
 	"tooltip-format-ethernet": "{ifname}\n{ipaddr}",
 },
 
@@ -137,14 +155,14 @@
 	"tooltip-format": "Left Click: Launch Notification Center\nRight Click: Do not Disturb",
 	"format": "{} {icon} ",
 	"format-icons": {
-		"notification": "<span foreground='red'><sup></sup></span>",
-		"none": "",
-		"dnd-notification": "<span foreground='red'><sup></sup></span>",
-		"dnd-none": "",
-		"inhibited-notification": "<span foreground='red'><sup></sup></span>",
-		"inhibited-none": "",
-		"dnd-inhibited-notification": "<span foreground='red'><sup></sup></span>",
-		"dnd-inhibited-none": ""
+		"notification": "<span foreground='red'><sup></sup></span>",
+		"none": "",
+		"dnd-notification": "<span foreground='red'><sup></sup></span>",
+		"dnd-none": "",
+		"inhibited-notification": "<span foreground='red'><sup></sup></span>",
+		"inhibited-none": "",
+		"dnd-inhibited-notification": "<span foreground='red'><sup></sup></span>",
+		"dnd-inhibited-none": ""
 	},
 	"return-type": "json",
 	"exec-if": "which swaync-client",

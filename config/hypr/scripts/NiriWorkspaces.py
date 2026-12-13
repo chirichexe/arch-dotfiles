@@ -100,6 +100,14 @@ def niri_json(*args):
     return json.loads(out)
 
 
+def window_position(window):
+    position = (window.get("layout") or {}).get("pos_in_scrolling_layout")
+    if (isinstance(position, list) and len(position) >= 2
+            and all(isinstance(coord, (int, float)) for coord in position[:2])):
+        return (0, position[0], position[1])
+    return (1, 0, 0)
+
+
 def slot_states():
     """Workspaces per output, keyed by output name and then by their 1-based index on it."""
     try:
@@ -118,7 +126,7 @@ def slot_states():
         idx = ws.get("idx", 0)
         if not output or not 1 <= idx <= MAX_SLOTS:
             continue
-        wins = per_ws.get(ws["id"], [])
+        wins = sorted(per_ws.get(ws["id"], []), key=window_position)
         icons = " ".join(get_window_icon(w.get("app_id"), w.get("title")) for w in wins).strip()
         text = f"{idx} {icons}".strip()
         classes = ["niri-ws", "active" if ws.get("is_active") else ("occupied" if wins else "empty")]
