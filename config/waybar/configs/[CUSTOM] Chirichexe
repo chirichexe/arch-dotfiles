@@ -61,19 +61,11 @@
 	"orientation": "inherit",
 	"modules": [
 		"custom/menu",
-		"custom/niri_overview",
+		"custom/light_dark",
 		"custom/file_manager",
 		"custom/tty",
 		"custom/browser",
 	]
-},
-
-// Open Niri's workspace overview.
-"custom/niri_overview": {
-	"format": "󰕰",
-	"on-click": "niri msg action toggle-overview",
-	"tooltip": true,
-	"tooltip-format": "Niri: mostra/nascondi overview",
 },
 
 "group/notify#niri": {

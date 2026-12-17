@@ -99,13 +99,6 @@ input {
     // focus-follows-mouse max-scroll-amount="0%"
 }
 
-// Open the overview from the Waybar button instead of the screen corner.
-gestures {
-    hot-corners {
-        off
-    }
-}
-
 // -----------------------------------------------------------------------------
 // 3. OUTPUTS (MONITORS)
 // -----------------------------------------------------------------------------
