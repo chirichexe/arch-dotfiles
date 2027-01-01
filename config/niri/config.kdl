@@ -190,6 +190,13 @@ window-rule {
 // -----------------------------------------------------------------------------
 screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
 
+// Open the overview only with Mod+A; disable the pointer hot corners.
+gestures {
+    hot-corners {
+        off
+    }
+}
+
 hotkey-overlay {
     // skip-at-startup
 }
@@ -344,10 +351,6 @@ layer-rule {
 // -----------------------------------------------------------------------------
 // Hyprland shortcuts translated to niri actions (Mod = Super)
 binds {
-
-    // === SUPER ALONE: OVERVIEW ===
-    Super_L repeat=false { toggle-overview; }
-    Super_R repeat=false { toggle-overview; }
 
     // === CORE APPS ===
     // Mod+Return: terminal (kitty)
@@ -577,9 +580,6 @@ binds {
     Mod+Shift+V { switch-focus-between-floating-and-tiling; }
     Mod+C       { center-column; }
     Mod+Ctrl+C  { center-visible-columns; }
-
-    // niri overview
-    Mod+O repeat=false { toggle-overview; }
 
     // Show the hotkey overlay
     Mod+Shift+Slash { show-hotkey-overlay; }
